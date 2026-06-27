@@ -1,0 +1,43 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local Zotero/RAG data
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+!samples/**/*.pdf
+
+# Logs and runtime files
+*.log
+*.pid
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Accidental Windows/system folders
+%SystemDrive%/

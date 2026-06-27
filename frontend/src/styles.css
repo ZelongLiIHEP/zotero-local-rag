@@ -1,0 +1,540 @@
+:root {
+  color: #1c2430;
+  background: #f3f5f7;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #d7dde4;
+  background: #ffffff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+p {
+  margin: 6px 0 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+
+.sidebar {
+  border-right: 1px solid #d7dde4;
+  background: #ffffff;
+  padding: 18px 14px;
+  overflow: auto;
+}
+
+.panel {
+  padding: 20px;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.buildBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #d7dde4;
+  border-radius: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 1px solid #244767;
+  background: #244767;
+  color: #ffffff;
+  border-radius: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.secondary,
+.iconButton {
+  background: #ffffff;
+  color: #244767;
+}
+
+.iconButton {
+  width: 42px;
+  padding: 0;
+}
+
+.tree {
+  margin-top: 14px;
+}
+
+.treeRow {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #263442;
+  justify-content: flex-start;
+  min-height: 34px;
+  padding-right: 8px;
+  overflow: hidden;
+}
+
+.treeRow span,
+.sectionHeader span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.treeRow:hover,
+.treeRow.selected {
+  background: #e5edf4;
+}
+
+.progressWrap {
+  background: #ffffff;
+  border: 1px solid #d7dde4;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-weight: 650;
+}
+
+.progressTrack {
+  margin: 10px 0 8px;
+  height: 10px;
+  border-radius: 999px;
+  background: #dbe2ea;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #2e7d61;
+  transition: width 180ms ease;
+}
+
+.progressWrap.failed .progressFill {
+  background: #b64b4b;
+}
+
+.muted {
+  color: #657384;
+  font-size: 14px;
+}
+
+.alert,
+.warnings {
+  margin-top: 12px;
+  color: #8d3a3a;
+  background: #fff1f0;
+  border: 1px solid #f0c4c1;
+  border-radius: 6px;
+  padding: 10px;
+  line-height: 1.45;
+}
+
+.chat {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(260px, 1fr) auto;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #d7dde4;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.ok {
+  color: #2e7d61;
+}
+
+.messages {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.empty {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  color: #657384;
+  text-align: center;
+}
+
+.bubble {
+  max-width: min(820px, 100%);
+  border-radius: 8px;
+  padding: 12px 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: #244767;
+  color: #ffffff;
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+  background: #eef3f6;
+  color: #1c2430;
+}
+
+.citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.citations a {
+  color: #244767;
+  background: #ffffff;
+  border: 1px solid #c9d3dd;
+  border-radius: 999px;
+  padding: 5px 9px;
+  text-decoration: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mode {
+  margin-top: 8px;
+  color: #657384;
+  font-size: 13px;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #c8d1dc;
+  border-radius: 7px;
+  padding: 10px 12px;
+  min-height: 72px;
+  color: #1c2430;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 820px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #d7dde4;
+    max-height: 260px;
+  }
+
+  .buildBand,
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .keyForm {
+    grid-template-columns: 1fr;
+  }
+  .providerForm {
+    grid-template-columns: 1fr;
+  }
+
+  .providerForm input[type="password"] {
+    grid-column: auto;
+  }
+
+  .splitProviderForm {
+    grid-template-columns: 1fr;
+  }
+
+
+  .composer {
+    grid-template-columns: 1fr;
+  }
+
+  .actions button,
+  .composer button {
+    width: 100%;
+  }
+}
+
+
+.configPanel {
+  background: #ffffff;
+  border: 1px solid #d7dde4;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.configPanel.ready {
+  border-color: #b7d6c9;
+  background: #f2faf6;
+}
+
+.configPanel.missing {
+  border-color: #e8c7a8;
+  background: #fff8f0;
+}
+
+.keyForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.keyForm input {
+  min-width: 0;
+  border: 1px solid #c8d1dc;
+  border-radius: 7px;
+  padding: 0 12px;
+  min-height: 40px;
+  color: #1c2430;
+}
+
+.configMessage {
+  margin-top: 8px;
+  color: #657384;
+  font-size: 14px;
+}
+.providerForm {
+  grid-template-columns: minmax(150px, 0.9fr) minmax(220px, 1.4fr) minmax(180px, 1fr) minmax(180px, 1fr);
+}
+
+.providerForm input[type="password"] {
+  grid-column: span 3;
+}
+
+.providerForm button {
+  width: 100%;
+}
+
+.splitProviderForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.splitProviderForm fieldset {
+  border: 1px solid #c8d1dc;
+  border-radius: 7px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.splitProviderForm legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.splitProviderForm input {
+  min-width: 0;
+  border: 1px solid #c8d1dc;
+  border-radius: 7px;
+  padding: 0 12px;
+  min-height: 40px;
+  color: #1c2430;
+}
+
+.splitProviderForm button {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 820px) {
+  .profileToolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .profileToolbar button {
+    width: 100%;
+  }
+}
+
+
+.buildBand.built {
+  border-color: #b7d6c9;
+  background: #f2faf6;
+}
+
+button.danger {
+  background: #ffffff;
+  border-color: #b64b4b;
+  color: #8d3a3a;
+}
+
+.profileToolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto auto;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.profileToolbar select,
+.profileNameInput {
+  min-width: 0;
+  border: 1px solid #c8d1dc;
+  border-radius: 7px;
+  padding: 0 12px;
+  min-height: 40px;
+  color: #1c2430;
+  background: #ffffff;
+  font: inherit;
+}
+
+.profileNameInput {
+  grid-column: 1 / -1;
+}
+
+.inlineCitation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin: 0 2px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #b9c9d8;
+  color: #244767;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+
+.inlineCitation:hover {
+  background: #e5edf4;
+}
+
+.inlineCitation.missing {
+  opacity: 0.55;
+}
+
+.referenceDetails {
+  margin-top: 12px;
+  border-top: 1px solid #d7dde4;
+  padding-top: 8px;
+  color: #425267;
+  white-space: normal;
+}
+
+.referenceDetails summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #244767;
+}
+
+.referenceDetails ol {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.referenceDetails li {
+  margin: 6px 0;
+}
+
+.referenceDetails a {
+  color: #244767;
+  text-decoration: none;
+}
+
+.referenceDetails a:hover {
+  text-decoration: underline;
+}
